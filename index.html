@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALFA IAS ACADEMY</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Disable text selection across the entire exam paper */
+    html, body, * {
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f4f6f9;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    .font-serif-academic {
+      font-family: 'Merriweather', Georgia, serif;
+    }
+
+    /* Hide document content when printing */
+    @media print {
+      html, body {
+        display: none !important;
+        visibility: hidden !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen py-6 px-3 sm:py-10 sm:px-6 lg:px-8">
+  <!-- Main Examination Container -->
+  <div class="max-w-4xl mx-auto bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+    <!-- Official Academic Header Block -->
+    <header class="bg-slate-900 text-white px-5 py-7 sm:px-10 sm:py-9 text-center border-b-4 border-amber-500">
+      <h1 class="font-serif-academic text-2xl sm:text-3xl md:text-4xl font-bold tracking-wide uppercase text-white">
+        ALFA IAS ACADEMY
+      </h1>
+      <h2 class="mt-2.5 text-sm sm:text-base font-semibold tracking-widest uppercase text-amber-300">
+        TEST PAPER FOR DAY 2
+      </h2>
+      <h3 class="mt-3 text-base sm:text-xl font-bold text-slate-100">
+        General Knowledge [TEST CODE 25ALFAGK002E]
+      </h3>
+      <div class="mt-4 inline-block px-4 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs sm:text-sm font-medium text-slate-200">
+        Duration : 2 Hours
+      </div>
+    </header>
+
+    <!-- Questions Container -->
+    <main id="questions-container" class="px-4 py-6 sm:px-8 sm:py-8 md:px-10 space-y-5"></main>
+  </div>
+
+  <script>
+    /**
+     * Complete dataset of all 100 multiple-choice questions for
+     * General Knowledge [TEST CODE 25ALFAGK002E]. Answer lines are omitted.
+     */
+    const QUESTIONS = [
+      {
+        num: 1,
+        prompt: "1. After entering the human body through mosquito bite, the malarial parasite (plasmodium) shows initial multiplication in–",
+        options: [
+          "(A) Spinal chord",
+          "(B) Blood",
+          "(C) Liver",
+          "(D) Spleen"
+        ]
+      },
+      {
+        num: 2,
+        prompt: "2. Which one among the following parts of blood carries out the function of body defence ?",
+        options: [
+          "(A) Platelets",
+          "(B) White Blood Cells",
+          "(C) Haemoglobin",
+          "(D) Red Blood Cells"
+        ]
+      },
+      {
+        num: 3,
+        prompt: "3. Polio disease is caused by–",
+        options: [
+          "(A) Bacteria",
+          "(B) Fungi",
+          "(C) Virus",
+          "(D) Worm"
+        ]
+      },
+      {
+        num: 4,
+        prompt: "4. Which one among the following is the hardest part of our body?",
+        options: [
+          "(A) Skull bones of head",
+          "(B) Thumb nails",
+          "(C) Enamel of teeth",
+          "(D) Spinal vertebra"
+        ]
+      },
+      {
+        num: 5,
+        prompt: "5. Which of the following group is present in animal cells?",
+        options: [
+          "(A) Mitochondria, Cell membrane, Cell wall, Cytoplasm",
+          "(B) Chloroplasts, Cytoplasm, Vacuole, Nucleus",
+          "(C) Nucleus, Cell membrane, Mitochondria, Cytoplasm",
+          "(D) Vacuole, Cell membrane, Nucleus, Mitochondria"
+        ]
+      },
+      {
+        num: 6,
+        prompt: "6. Corbett National Park is situated in which district of Uttaranchal ?",
+        options: [
+          "(A) Chamoli",
+          "(B) Nainital",
+          "(C) Rishikesh",
+          "(D) Garhwal"
+        ]
+      },
+      {
+        num: 7,
+        prompt: "7. The hypothesis of ‘Coupling and Repulsion’ for linkage was formulated by—",
+        options: [
+          "(A) Sutton and Boveri",
+          "(B) Bateson & Punnet",
+          "(C) T.H. Morgan",
+          "(D) W. Sutton"
+        ]
+      },
+      {
+        num: 8,
+        prompt: "8. Balanoglossus is commonly known as—",
+        options: [
+          "(A) Earthworm",
+          "(B) Tapeworm",
+          "(C) Corn worm",
+          "(D) Tongue worm"
+        ]
+      },
+      {
+        num: 9,
+        prompt: "9. In Drosophila, sex determination depends on—",
+        options: [
+          "(A) Y-chromosome",
+          "(B) X-chromosome",
+          "(C) Autosome",
+          "(D) X-chromosome & autosome both"
+        ]
+      },
+      {
+        num: 10,
+        prompt: "10. Nonsense codons are—",
+        options: [
+          "(A) AUG, AAU, UAG",
+          "(B) GGU, AGU, AUG",
+          "(C) UAG, UAA, UGA",
+          "(D) GAU, AAU, GUA"
+        ]
+      },
+      {
+        num: 11,
+        prompt: "11. In which stage does centromere divide in two ?",
+        options: [
+          "(A) Metaphase-I",
+          "(B) Prophase-I",
+          "(C) Metaphase-II",
+          "(D) Anaphase-II"
+        ]
+      },
+      {
+        num: 12,
+        prompt: "12. Which animal is egg laying mammal ?",
+        options: [
+          "(A) Didelphys",
+          "(B) Macropus",
+          "(C) Pteropus",
+          "(D) Tachyglossus"
+        ]
+      },
+      {
+        num: 13,
+        prompt: "13. An oil producing gland on the tail of bird is known as—",
+        options: [
+          "(A) Preen gland",
+          "(B) Mucus gland",
+          "(C) Green gland",
+          "(D) Sebaceous gland"
+        ]
+      },
+      {
+        num: 14,
+        prompt: "14. Which of the following pairs are correctly matched ?",
+        details: [
+          "I. Pahariyas tribes -- Jharkhand",
+          "II. Munda tribes -- Jharkhand",
+          "III. Bhil tribes -- Maharashtra",
+          "IV. Ramosi tribes -- Maharastra & MP"
+        ],
+        options: [
+          "(A) I & II",
+          "(B) I, II & III",
+          "(C) II, III & IV",
+          "(D) All are correct"
+        ]
+      },
+      {
+        num: 15,
+        prompt: "15. A gland which is found on undersurface of the thighs of male lizard ?",
+        options: [
+          "(A) Sudorific gland",
+          "(B) Femoral gland",
+          "(C) Green gland",
+          "(D) Stink gland"
+        ]
+      },
+      {
+        num: 16,
+        prompt: "16. Which of the following is not a path flagellate ?",
+        options: [
+          "(A) Leishmania",
+          "(B) Giardia",
+          "(C) Trypanosoma",
+          "(D) Noctiluca"
+        ]
+      },
+      {
+        num: 17,
+        prompt: "17. The Glochidium larva of Unio—",
+        options: [
+          "(A) Is free swimming",
+          "(B) Is ectoparasite on fish",
+          "(C) Is endoparasite on fish",
+          "(D) Lives in bottom"
+        ]
+      },
+      {
+        num: 18,
+        prompt: "18. The term ‘Plasmalemma’ was given by—",
+        options: [
+          "(A) C. Nageli & C. Cramer",
+          "(B) J.Q. Plowe",
+          "(C) Dancilli & Davson",
+          "(D) Robertson"
+        ]
+      },
+      {
+        num: 19,
+        prompt: "19. Smooth endoplasmic reticulum performs—",
+        details: [
+          "1. Synthesis of lipids",
+          "2. Glycogenolysis",
+          "3. Sterol metabolism",
+          "4. Detoxification",
+          "Codes :"
+        ],
+        options: [
+          "(A) Only 4 is correct",
+          "(B) 1 and 2 both are correct",
+          "(C) 2 and 3 both are correct",
+          "(D) All are correct"
+        ]
+      },
+      {
+        num: 20,
+        prompt: "20. The innermost layer of egg albumen in birds is called—",
+        options: [
+          "(A) Inner thin albumen",
+          "(B) Vitelline membrane",
+          "(C) Dense alburmen",
+          "(D) Chalaziferous layer"
+        ]
+      },
+      {
+        num: 21,
+        prompt: "21. Which of the following inscriptions of the time of Kanishka indicates that his empire was extended upto Champa in the east ?",
+        options: [
+          "(A) Sarnath Inscription",
+          "(B) Saheth-Maheth inscription",
+          "(C) Rabataka inscription",
+          "(D) None of the above"
+        ]
+      },
+      {
+        num: 22,
+        prompt: "22. Who captured the famous ‘silk route’ of central Asia ?",
+        options: [
+          "(A) Ashoka",
+          "(B) Kanishka",
+          "(C) Menander",
+          "(D) Harsha"
+        ]
+      },
+      {
+        num: 23,
+        prompt: "23. Consider the following statements and select the correct answer from the code given below—",
+        details: [
+          "Assertion (A) : Bacchanalian scenes are also found in Mathura art.",
+          "Reason (R) : The Mathura artists were aware of the Gandhara art tradition.",
+          "Codes :"
+        ],
+        options: [
+          "(A) Both (A) and (R) are true and (R) is the correct explanation of (A)",
+          "(B) Both (A) and (R) are ture, but (R) is not the correct explanation of (A)",
+          "(C) (A) is true, but (R) is false",
+          "(D) (A) is false, but (R) is true"
+        ]
+      },
+      {
+        num: 24,
+        prompt: "24. What was the function of the officer known as ‘Gopa’ during the reign of Chandragupta Maurya ?",
+        options: [
+          "(A) He was incharge of a Janapada",
+          "(B) He was incharge of a group of villages",
+          "(C) He was incharge of a Dronamukha",
+          "(D) He was the president of a municipal board"
+        ]
+      },
+      {
+        num: 25,
+        prompt: "25. Which of the following Mauryan pillars were surmounted by lion capital ?",
+        details: [
+          "1. Koluha Pillar",
+          "2. Lauriya Nandangarh Pillar",
+          "3. Sanchi Pillar",
+          "4. Sarnath Pillar",
+          "Select the correct answer from the code given below—",
+          "Codes :"
+        ],
+        options: [
+          "(A) 1, 2, 3 and 4",
+          "(B) 1, 2 and 3",
+          "(C) 3 and 4",
+          "(D) 2 and 3"
+        ]
+      },
+      {
+        num: 26,
+        prompt: "26. In which year did the Mughal Emperor Aurangzeb die ?",
+        options: [
+          "(A) 1707",
+          "(B) 1701",
+          "(C) 1705",
+          "(D) 1703"
+        ]
+      },
+      {
+        num: 27,
+        prompt: "27. What is the correct chronological sequence of the following ?",
+        details: [
+          "I. Gandhi-Irwin Pact",
+          "II. Nehru Report",
+          "III. Non-Cooperation Movement",
+          "IV. Quit India Movement"
+        ],
+        options: [
+          "(A) III, IV, I, II",
+          "(B) III, II, I, IV",
+          "(C) II, III, IV, I",
+          "(D) II, III, I, IV"
+        ]
+      },
+      {
+        num: 28,
+        prompt: "28. What is the correct chronological sequence of the following persons in terms of their appointment in India by the British Government ?",
+        details: [
+          "I. Lord Minto",
+          "II. Lord Reading",
+          "III. Lord Curzon",
+          "IV. Lord Irwin"
+        ],
+        options: [
+          "(A) II, III, I, IV",
+          "(B) IV, I, III, II",
+          "(C) I, III, II, IV",
+          "(D) III, I, II, IV"
+        ]
+      },
+      {
+        num: 29,
+        prompt: "29. Who was the first Governor-General of free India ?",
+        options: [
+          "(A) Lord Mountbatten",
+          "(B) C.Rajagopalachari",
+          "(C) Pt.Jawaharlal Nehru",
+          "(D) Babu Rajendra Prasad"
+        ]
+      },
+      {
+        num: 30,
+        prompt: "30. Which of the following Vedas deals with magic spells and witchcraft?",
+        options: [
+          "(A) Rigveda",
+          "(B) Samaveda",
+          "(C) Yajurveda",
+          "(D) Atharvaveda"
+        ]
+      },
+      {
+        num: 31,
+        prompt: "31. The later Vedic Age means the age of the compilation of",
+        options: [
+          "(A) Samhitas",
+          "(B) Brahmanas",
+          "(C) Aranyakas",
+          "(D) All the above"
+        ]
+      },
+      {
+        num: 32,
+        prompt: "32. Where is the I.M.A. (Indian Military Academy) situated?",
+        options: [
+          "(A) Dehradun",
+          "(B) Pithoragarh",
+          "(C) Udham Singh Nagar",
+          "(D) Almora"
+        ]
+      },
+      {
+        num: 33,
+        prompt: "33. Where is Lal Bahadur Shastri Academy situated?",
+        options: [
+          "(A) Dehradun",
+          "(B) Mussoorie",
+          "(C) Nainital",
+          "(D) Almora"
+        ]
+      },
+      {
+        num: 34,
+        prompt: "34. The Vedic religion along with its Later (Vedic) developments is actually known as",
+        options: [
+          "(A) Hinduism",
+          "(B) Brahmanism",
+          "(C) Bhagavatism",
+          "(D) Vedic Dharma"
+        ]
+      },
+      {
+        num: 35,
+        prompt: "35. Chipko Movement is related with—",
+        options: [
+          "(A) Forest conservation",
+          "(B) Wild life conservation",
+          "(C) Air conservation",
+          "(D) Water conservation"
+        ]
+      },
+      {
+        num: 36,
+        prompt: "36. The Vedic Aryans first settled in the region of",
+        options: [
+          "(A) Central India",
+          "(B) Gangetic Doab",
+          "(C) Saptasindhu",
+          "(D) Kashmir and Punjab"
+        ]
+      },
+      {
+        num: 37,
+        prompt: "37. Which of the following contains the famous Gayatrimantra?",
+        options: [
+          "(A) Rigveda",
+          "(B) Samaveda",
+          "(C) Kathopanishad",
+          "(D) Aitareya Brahmana"
+        ]
+      },
+      {
+        num: 38,
+        prompt: "38. The famous Gayatrimantra is addressed to",
+        options: [
+          "(A) Indra",
+          "(B) Varuna",
+          "(C) Pashupati",
+          "(D) Savita"
+        ]
+      },
+      {
+        num: 39,
+        prompt: "39. Two highest gods in the Vedic religion were",
+        options: [
+          "(A) Agni and Savitri",
+          "(B) Vishnu and Mitra",
+          "(C) Indra and Varuna",
+          "(D) Surya and Pushan"
+        ]
+      },
+      {
+        num: 40,
+        prompt: "40. Division of the Vedic society into four classes is mentioned in the",
+        options: [
+          "(A) Yajurveda",
+          "(B) Purusa-sukta of Rigveda",
+          "(C) Upanishads",
+          "(D) Shatapatha Brahmana"
+        ]
+      },
+      {
+        num: 41,
+        prompt: "41. P and Q started a business investing Rs.85,000 and Rs.15,000 respectively. In what ratio the profit earned after 2 years will be divided between them ?",
+        options: [
+          "(A) 3 : 4",
+          "(B) 15 : 23",
+          "(C) 17 : 23",
+          "(D) 17 : 3"
+        ]
+      },
+      {
+        num: 42,
+        prompt: "42. Kamal started a business investing Rs.9,000. After five months, Sameer joined with a capital of Rs.8,000. If at the end of the year, they earned a profit of Rs.6,970, then what will be the share of Sameer in the profit ?",
+        options: [
+          "(A) Rs.1883.78",
+          "(B) Rs.2380",
+          "(C) Rs.3690",
+          "(D) Rs.1913"
+        ]
+      },
+      {
+        num: 43,
+        prompt: "43. If 4 (A’s capital) = 6 (B’s capital) = 10 (C’s capital). Then out of a profit of Rs.4,650, C will receive.",
+        options: [
+          "(A) Rs.465",
+          "(B) Rs.900",
+          "(C) Rs.1550",
+          "(D) Rs.2250"
+        ]
+      },
+      {
+        num: 44,
+        prompt: "44. 36 men can complete a piece of work in 18 days. In how many days will 27 men can complete the same work ?",
+        options: [
+          "(A) 12",
+          "(B) 18",
+          "(C) 22",
+          "(D) 24"
+        ]
+      },
+      {
+        num: 45,
+        prompt: "45. 12 men working 8 hours per day complete a piece of work in 10 days. How many men will be required to complete the same work in 8 days, working 15 hours a days ?",
+        options: [
+          "(A) 4",
+          "(B) 5",
+          "(C) 6",
+          "(D) 8"
+        ]
+      },
+      {
+        num: 46,
+        prompt: "46. A rope makes 70 rounds of the circumference of a cyclinder whose radius of the base is 14 cm. How many times can it go round a cylinder with radius of 20 cm ?",
+        options: [
+          "(A) 40",
+          "(B) 49",
+          "(C) 100",
+          "(D) 120"
+        ]
+      },
+      {
+        num: 47,
+        prompt: "47. If 3 men or 6 boys can do a piece of work in 10 days, working 7 hours a day; How many days will it take to complete a piece of work twice as large with 6 men and 2 boys working together for 8 hours a day ?",
+        options: [
+          "(A) 6",
+          "(B) 7 1/2",
+          "(C) 8 1/2",
+          "(D) 9"
+        ]
+      },
+      {
+        num: 48,
+        prompt: "48. A can do a piece of work in 10 days and B can do the same work in 15 days. In how many days can they complete the work working together ?",
+        options: [
+          "(A) 5",
+          "(B) 6",
+          "(C) 8",
+          "(D) 9"
+        ]
+      },
+      {
+        num: 49,
+        prompt: "49. A and B can do a work in 12 days, B and C in 15 days, C and A in 20 days. If A, B & C work together, they will complete the work in",
+        options: [
+          "(A) 5",
+          "(B) 7 5/6",
+          "(C) 10",
+          "(D) 15 2/3"
+        ]
+      },
+      {
+        num: 50,
+        prompt: "50. Two pipes A and B can fill a tank in 15 minutes and 20 minutes respectively. Both the pipes are opened together but after 4 minutes, pipe A is turned off. What is the total time required to fill the tank ?",
+        options: [
+          "(A) 10 minutes, 20 seconds",
+          "(B) 11 minutes, 45 seconds",
+          "(C) 12 minutes, 30 seconds",
+          "(D) 14 minutes, 40 seconds"
+        ]
+      },
+      {
+        num: 51,
+        prompt: "51. Consider the following statements–",
+        details: [
+          "The state government shall appoint a Finance Commission to review the financial position of the Panchayats and to make recommendations as to–",
+          "1. the distribution between the state and Panchayats of the net proceeds of taxes, tolls and fees leviable by the states.",
+          "2. the determination of the taxes, duties, tolls and fees which may be assigned to the Panchayats.",
+          "3. the principles that will determine grant-in-aid to the Panchayats.",
+          "Which of the statements given above is/are correct ?"
+        ],
+        options: [
+          "(A) 1 only",
+          "(B) 2 and 3 only",
+          "(C) 1 and 3 only",
+          "(D) 1, 2 and 3"
+        ]
+      },
+      {
+        num: 52,
+        prompt: "52. Which one among the following monuments was earlier known as ‘All India War Memorial’ ?",
+        options: [
+          "(A) Gateway of India",
+          "(B) India Gate",
+          "(C) Charminar",
+          "(D) Lal Quila"
+        ]
+      },
+      {
+        num: 53,
+        prompt: "53. Which of the following statements regarding the Preamble of the Constitution of India is/are correct?",
+        details: [
+          "1. The Preamble is an integral part of the Constitution.",
+          "2. The words ‘secular’ and ‘socialist’ have been a part of the Preamble since its inception.",
+          "Select the correct answer using the code given below–"
+        ],
+        options: [
+          "(A) 1 only",
+          "(B) 2 only",
+          "(C) Both 1 and 2",
+          "(D) Neither 1 nor 2"
+        ]
+      },
+      {
+        num: 54,
+        prompt: "54. Normally the Parliament can legislate on the subjects enumerated in–",
+        options: [
+          "(A) the Union List",
+          "(B) the Concurrent List",
+          "(C) the State List",
+          "(D) the Union as well as the Concurrent List"
+        ]
+      },
+      {
+        num: 55,
+        prompt: "55. Which one among the following statements relating to the Home Rule movement is not correct ?",
+        options: [
+          "(A) The movement, instead of going forward after its great advance in 1917, gradually declined in 1918",
+          "(B) Annie Besant, ‘the leader of the movement did not oppose the entry of extremists",
+          "(C) The movement became weaker and weaker because of the continuous differences of opinion among the nationalist leaders",
+          "(D) The movement was again revived by Mahatma Gandhi"
+        ]
+      },
+      {
+        num: 56,
+        prompt: "56. Why did Gandhiji go to Champaran ?",
+        options: [
+          "(A) To launch a Saryagraha movement",
+          "(B) To launch a non-cooperation movement",
+          "(C) To enquire into the grievances of the indigo cultivators",
+          "(D) To fight against the zamindars"
+        ]
+      },
+      {
+        num: 57,
+        prompt: "57. Which one among the following was the fundamental cause of the first Carnatic War between the British and the French ?",
+        options: [
+          "(A) Participation of the English and the French in the native politics of Karnataka",
+          "(B) The ambition of Dupleix to drive out the English from the South",
+          "(C) The trade rivalry between the English and the French",
+          "(D) The war of Austrian succession because of which Britain and France became each other’s enemy in every part of the world"
+        ]
+      },
+      {
+        num: 58,
+        prompt: "58. Which one among the following cities was the best producer of silk cloth under Gupta reign?",
+        options: [
+          "(A) Pataliputra",
+          "(B) Murshidabad",
+          "(C) Ghazipur",
+          "(D) Varanasi"
+        ]
+      },
+      {
+        num: 59,
+        prompt: "59. Which one among the following is not correct about the cave paintings at Ajanta ?",
+        options: [
+          "(A) Scenes have no dividing frame and blend into each other",
+          "(B) Scenes are both religious and secular in nature",
+          "(C) The influence of the Gandhara art is seen",
+          "(D) Scenes mostly depict tales from Jatakas"
+        ]
+      },
+      {
+        num: 60,
+        prompt: "60. Vice-President of India is elected by an electoral college consisting of–",
+        options: [
+          "(A) members of both Houses of Parliament",
+          "(B) members of Rajya Sabha only",
+          "(C) elected members of both Houses of Parliament",
+          "(D) elected members of Lok Sabha only"
+        ]
+      },
+      {
+        num: 61,
+        prompt: "61. One litre of water is added to 5 litres of a 20% solution of alcohol in water. The strength of alcohol in the new solution is __",
+        options: [
+          "(A) 16 2/3%",
+          "(B) 15%",
+          "(C) 20%",
+          "(D) 16%"
+        ]
+      },
+      {
+        num: 62,
+        prompt: "62. If the cost of 12 articles is equal to the selling price of 10 articles. The profit percent in the transaction is ___",
+        options: [
+          "(A) 18",
+          "(B) 16 2/3%",
+          "(C) 20%",
+          "(D) 25%"
+        ]
+      },
+      {
+        num: 63,
+        prompt: "63. The difference between the present ages of P and Q is 8 years and the ratio of their ages is 2 : 3 respectively. What is P’s present age ?",
+        options: [
+          "(A) 16 years",
+          "(B) 24 years",
+          "(C) 12 years",
+          "(D) 30 years"
+        ]
+      },
+      {
+        num: 64,
+        prompt: "64. Which disease is caused by deficiency of proteins in children ?",
+        options: [
+          "(A) Marasmas",
+          "(B) Pellagra",
+          "(C) Beri-Beri",
+          "(D) Rickets"
+        ]
+      },
+      {
+        num: 65,
+        prompt: "65. Which Indian social activist is best known for her role in Narmada Bachao Andolan ?",
+        options: [
+          "(A) Menaga Gandhi",
+          "(B) Shantha Sinha",
+          "(C) Kiran Bedi",
+          "(D) Medha Patkar"
+        ]
+      },
+      {
+        num: 66,
+        prompt: "66. Who is the first recipient of Rajiv Gandhi Khel Ratna Award (now rechristened as Major Dhyan Chand Khel Ratna Award) ?",
+        options: [
+          "(A) Sachin Tendulkar",
+          "(B) Vishwanathan Anand",
+          "(C) Geet Sethi",
+          "(D) Dhanraj Pillai"
+        ]
+      },
+      {
+        num: 67,
+        prompt: "67. During the oxidation of acidified ferrous ammonium sulphate with dichromate solution",
+        options: [
+          "(A) The oxidation number of chromium and iron changes from +6 to +3 and +3 to +2 respectively.",
+          "(B) The oxidation number of chromium and iron changes from +3 to +6 and +3 to +2 respectively.",
+          "(C) The oxidation number of chromium and iron changes from +6 to +3 and +2 to +3 respectively.",
+          "(D) The oxidation number of chromium and iron changes from +2 to +3 and +6 to +3 respectively."
+        ]
+      },
+      {
+        num: 68,
+        prompt: "68. Consider the following statements :",
+        details: [
+          "Assertion (A) : Copper is mainly used in Electrical Engineering Industry.",
+          "Reason (R) : Copper has the property of high conductivity."
+        ],
+        options: [
+          "(A) Both (A) and (R) are correct and (R) explains (A) correctly.",
+          "(B) Both (A) and (R) are correct and (R) does not explains (A).",
+          "(C) (A) is true but (R) is false.",
+          "(D) (A) is false but (R) is true."
+        ]
+      },
+      {
+        num: 69,
+        prompt: "69. Arrange the following plants in discending order based on their altitude.",
+        options: [
+          "(A) Deodar, Junipers, Teak, Maple",
+          "(B) Deodar, Junipers, Maple, Teak",
+          "(C) Junipers, Teak, Deodar, Maple",
+          "(D) Junipers, Deodar, Maple, Teak"
+        ]
+      },
+      {
+        num: 70,
+        prompt: "70. Consider the following statements :",
+        details: [
+          "Assertion (A) : Fundamental Duties do not have any legal sanction",
+          "Reason (R) : The Fundamental Duties cannot be enforced by courts."
+        ],
+        options: [
+          "(A) Both (A) and (R) are correct and (R) explains (A) correctly.",
+          "(B) Both (A) and (R) are correct and (R) does not explains (A).",
+          "(C) (A) is true but (R) is false.",
+          "(D) (A) is false but (R) is true."
+        ]
+      },
+      {
+        num: 71,
+        prompt: "71. Consider the following statements :",
+        details: [
+          "(a) The 73rd Constitutional Amendment Act inserts certain provisions into Part IX of the Constitution.",
+          "(b) It empowers the State Legislature to make laws for the organization of Panchayats at Village level as well as at higher levels of a District."
+        ],
+        options: [
+          "(A) Both (a) and (b) are true.",
+          "(B) Both (a) and (b) are not true.",
+          "(C) Only (a) is true",
+          "(D) Only (b) is true"
+        ]
+      },
+      {
+        num: 72,
+        prompt: "72. The first individual satyagrahi was",
+        options: [
+          "(A) Gandhiji",
+          "(B) Vinoba Bhave",
+          "(C) Rajaji",
+          "(D) M.A.Jinnah"
+        ]
+      },
+      {
+        num: 73,
+        prompt: "73. Which of the following Congress Session was presided over by an Irish member Alfred Web ?",
+        options: [
+          "(A) First Session 1885",
+          "(B) Fourth Session 1888",
+          "(C) Seventh Session 1891",
+          "(D) Tenth Session 1894"
+        ]
+      },
+      {
+        num: 74,
+        prompt: "74. The first editor of the paper “Bande Matram” was",
+        options: [
+          "(A) Bankim Chandra Chatterjee",
+          "(B) Sri Aurobindo Ghose",
+          "(C) Rabindranath Tagore",
+          "(D) Dr.Annie Besant"
+        ]
+      },
+      {
+        num: 75,
+        prompt: "75. Divide Rs.680 among A, B and C so that A gets 3 times more than B and B gets 4 times more than C.",
+        options: [
+          "(A) Rs.160, Rs.40, Rs.480",
+          "(B) Rs.480, Rs.160, Rs.40",
+          "(C) Rs.480, Rs.40, Rs.160",
+          "(D) Rs.160, Rs.480, Rs.40"
+        ]
+      },
+      {
+        num: 76,
+        prompt: "76. The length, breadth and height of a room are respectively 12 metres, 9 metres and 6 metres. How many cubic boxes are needed to fill the room if the side of each box is 1.5 metres ?",
+        options: [
+          "(A) 1072",
+          "(B) 648",
+          "(C) 324",
+          "(D) 192"
+        ]
+      },
+      {
+        num: 77,
+        prompt: "77. Which is the Measurement Standards Laboratory of India ?",
+        options: [
+          "(A) Indian Institute of Science",
+          "(B) National Aero Space Laboratories",
+          "(C) National Physical Laboratory",
+          "(D) National Metallurgical Laboratory"
+        ]
+      },
+      {
+        num: 78,
+        prompt: "78. Match List I with List II.",
+        details: [
+          "List I (Rock Type)",
+          "(a) Rhyolite",
+          "(b) Conglomerate",
+          "(c) Slate",
+          "(d) Dolomite",
+          "List II (Rock class)",
+          "(1) Calcareous Sedimentary",
+          "(2) Foliated Metamorphic",
+          "(3) Arenaceous Sedimentary",
+          "(4) Extrusive Igneous",
+          "Codes :",
+          "a b c d"
+        ],
+        options: [
+          "(A) 4 3 1 2",
+          "(B) 1 2 4 3",
+          "(C) 4 3 2 1",
+          "(D) 3 2 1 4"
+        ]
+      },
+      {
+        num: 79,
+        prompt: "79. Match List I with List II.",
+        details: [
+          "List I",
+          "(a) Dutch East India Company",
+          "(b) British East India Company",
+          "(c) French East India Company",
+          "(d) Portuguese captured Goa",
+          "List II",
+          "(1) 1600",
+          "(2) 1664",
+          "(3) 1510",
+          "(4) 1602",
+          "Codes :",
+          "a b c d"
+        ],
+        options: [
+          "(A) 2 1 4 3",
+          "(B) 4 1 2 3",
+          "(C) 3 4 2 1",
+          "(D) 1 3 4 2"
+        ]
+      },
+      {
+        num: 80,
+        prompt: "80. Consider the following statements :",
+        details: [
+          "Assertion (A) : Indian Public Sector helped in the development of a sound industrial base.",
+          "Reason (R) : Public Sector is under State Information Appropriate policies and providing financial and other support has helped the Public Sector."
+        ],
+        options: [
+          "(A) (A) is true but (R) is wrong.",
+          "(B) Both (A) and (R) are true",
+          "(C) (A) is wrong but (R) is true.",
+          "(D) Both (A) and (R) are wrong"
+        ]
+      },
+      {
+        num: 81,
+        prompt: "81. Which one of the following atomic power stations was completely indigenously built?",
+        options: [
+          "(A) Kalpakkam",
+          "(B) Narora",
+          "(C) Rawat Bhata",
+          "(D) Tarapore"
+        ]
+      },
+      {
+        num: 82,
+        prompt: "82. Which places are connected by the Grand Trunk High Way?",
+        options: [
+          "(A) Kolkata-Amritsar",
+          "(B) Kolkata – Mumbai",
+          "(C) Delhi – Mumbai",
+          "(D) Delhi – Chennai"
+        ]
+      },
+      {
+        num: 83,
+        prompt: "83. Which of the following Indian states have the largest reserves of lignite?",
+        options: [
+          "(A) Tamil Nadu",
+          "(B) Rajastan",
+          "(C) Jammu and Kashmir",
+          "(D) Gujarat"
+        ]
+      },
+      {
+        num: 84,
+        prompt: "84. Which one of the following countries is the world’s largest producer of mica?",
+        options: [
+          "(A) India",
+          "(B) Russia",
+          "(C) Indonesia",
+          "(D) Philippines"
+        ]
+      },
+      {
+        num: 85,
+        prompt: "85. Gujarat and Maharashtra were born out of the State of—",
+        options: [
+          "(A) Bombay",
+          "(B) Gujarat",
+          "(C) Ahmedabad",
+          "(D) Maharashtra"
+        ]
+      },
+      {
+        num: 86,
+        prompt: "86. At which place does river Bhagirathi merge with Mandakini ?",
+        options: [
+          "(A) Rudra Prayag",
+          "(B) Tehri",
+          "(C) Dev Prayag",
+          "(D) Rishikesh"
+        ]
+      },
+      {
+        num: 87,
+        prompt: "87. Where is the Jawahar Lal Nehru Mountaineering Institute '?",
+        options: [
+          "(A) Dehradun",
+          "(B) Uttar Kashi",
+          "(C) Chamoli",
+          "(D) Bageshwar"
+        ]
+      },
+      {
+        num: 88,
+        prompt: "88. Where is the Tiffin Top situated?",
+        options: [
+          "(A) Nainital",
+          "(B) Bhimtal",
+          "(C) Haldwani",
+          "(D) Ranikhet"
+        ]
+      },
+      {
+        num: 89,
+        prompt: "89. The capital of Katyuri King was—",
+        options: [
+          "(A) Katyuri",
+          "(B) Baijnath",
+          "(C) Mussoorie",
+          "(D) Almora"
+        ]
+      },
+      {
+        num: 90,
+        prompt: "90. SEBI is a—",
+        options: [
+          "(A) Statutory body",
+          "(B) Advisory body",
+          "(C) Constitutional body",
+          "(D) Non-statutory body"
+        ]
+      },
+      {
+        num: 91,
+        prompt: "91. The 2015 Paris Agreement on Climate Change aimed at reducing the global greenhouse gas emissions and global warming well below the level of ___",
+        options: [
+          "(A) 1° C",
+          "(B) 2° C",
+          "(C) 5° C",
+          "(D) 7° C"
+        ]
+      },
+      {
+        num: 92,
+        prompt: "92. The countries are required to update their Nationally Determined Contributions (NDCs) under the Paris Agreement on Climate Change once in every ___",
+        options: [
+          "(A) 3 years",
+          "(B) 4 years",
+          "(C) 5 years",
+          "(D) 8 years"
+        ]
+      },
+      {
+        num: 93,
+        prompt: "93. Which of the following statements about PM-KUSUM Scheme of Government of India is not correct ?",
+        details: [
+          "I. PM-KUSUM is the abbreviation for Pradhan Mantri Kisan Urja Suraksha Evam Utthan Mahabhiyan (PM-KUSUM).",
+          "II. The scheme provides financial assistance to farmers for installing solar pumps and power plants.",
+          "III. The scheme was launched in 2019 by the Ministry of Agriculture.",
+          "Codes :"
+        ],
+        options: [
+          "(A) I and II are correct",
+          "(B) II and III are correct",
+          "(C) I and III are correct",
+          "(D) All are correct"
+        ]
+      },
+      {
+        num: 94,
+        prompt: "94. Which state/UT recently launched ‘Isai Kudil Scheme’ to enhance music and dance education in government schools?",
+        options: [
+          "(A) Puducherry",
+          "(B) Assam",
+          "(C) Lakshadweep",
+          "(D) Mizoram"
+        ]
+      },
+      {
+        num: 95,
+        prompt: "95. What is ‘Ophiocordyceps unilateralis’, recently seen in news?",
+        options: [
+          "(A) Bacteria",
+          "(B) Fish",
+          "(C) Virus",
+          "(D) Fungus"
+        ]
+      },
+      {
+        num: 96,
+        prompt: "96. Saora Tribe, primarily resides in which state?",
+        options: [
+          "(A) Haryana",
+          "(B) Bihar",
+          "(C) Jharkhand",
+          "(D) Odisha"
+        ]
+      },
+      {
+        num: 97,
+        prompt: "97. Recently, how much fund has been approved for the Digital Agriculture Mission by the Union Cabinet of India?",
+        options: [
+          "(A) Rs 500 Crore",
+          "(B) Rs 2,500 Crore",
+          "(C) Rs 2,817 Crore",
+          "(D) Rs 1,500 Crore"
+        ]
+      },
+      {
+        num: 98,
+        prompt: "98. Recently, where was the national-level workshop on the “Indian Ocean Biodiversity Information System (IndOBIS)” conducted?",
+        options: [
+          "(A) National Institute of Oceanography, Goa",
+          "(B) Indian National Centre for Ocean Information Services, Hyderabad",
+          "(C) Centre for Marine Living Resources & Ecology (CMLRE), Kochi",
+          "(D) Central Marine Fisheries Research Institute, Kochi"
+        ]
+      },
+      {
+        num: 99,
+        prompt: "99. Recently, which ministry has launched the ‘Vishvasya-Blockchain Technology Stack’?",
+        options: [
+          "(A) Ministry of Electronics and Information Technology",
+          "(B) Ministry of New and Renewable Energy",
+          "(C) Ministry of Urban Development",
+          "(D) Ministry of Defence"
+        ]
+      },
+      {
+        num: 100,
+        prompt: "100. Where was the first ‘International Solar Festival’ organized?",
+        options: [
+          "(A) Jaipur",
+          "(B) Bhopal",
+          "(C) New Delhi",
+          "(D) Lucknow"
+        ]
+      }
+    ];
+
+    /**
+     * Renders all 100 multiple-choice questions cleanly into the DOM.
+     */
+    function renderQuestions() {
+      try {
+        const container = document.getElementById("questions-container");
+        if (!container) return;
+
+        const fragment = document.createDocumentFragment();
+
+        QUESTIONS.forEach((q) => {
+          const card = document.createElement("article");
+          card.className =
+            "p-4 sm:p-5 rounded-lg border border-slate-200/90 bg-slate-50/50 hover:bg-white transition-colors duration-150";
+
+          // Question prompt
+          const promptEl = document.createElement("p");
+          promptEl.className = "font-semibold text-slate-900 text-sm sm:text-base leading-relaxed";
+          promptEl.textContent = q.prompt;
+          card.appendChild(promptEl);
+
+          // Supporting lists, match tables, or assertion-reason statements
+          if (Array.isArray(q.details) && q.details.length > 0) {
+            const detailsBox = document.createElement("div");
+            detailsBox.className =
+              "mt-2.5 pl-3 sm:pl-4 border-l-2 border-slate-300 text-slate-700 text-xs sm:text-sm space-y-1.5 leading-relaxed";
+
+            q.details.forEach((line) => {
+              const lineEl = document.createElement("div");
+              lineEl.textContent = line;
+              detailsBox.appendChild(lineEl);
+            });
+
+            card.appendChild(detailsBox);
+          }
+
+          // Options grid (A), (B), (C), (D)
+          const optionsList = document.createElement("div");
+          optionsList.className = "mt-3 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-sm text-slate-800";
+
+          q.options.forEach((opt) => {
+            const optEl = document.createElement("div");
+            optEl.className = "leading-relaxed py-0.5 px-2 rounded";
+            optEl.textContent = opt;
+            optionsList.appendChild(optEl);
+          });
+
+          card.appendChild(optionsList);
+          fragment.appendChild(card);
+        });
+
+        container.appendChild(fragment);
+      } catch (err) {
+        // Silent fallback without exposing errors on the page
+      }
+    }
+
+    /**
+     * Silently blocks copying, cutting, pasting, context menus, dragging, text selection,
+     * print calls, and keyboard shortcuts for copy/print/save/inspect.
+     */
+    function disableCopyAndPrint() {
+      const blockEvent = (e) => {
+        e.preventDefault();
+        return false;
+      };
+
+      document.addEventListener("copy", blockEvent, true);
+      document.addEventListener("cut", blockEvent, true);
+      document.addEventListener("paste", blockEvent, true);
+      document.addEventListener("contextmenu", blockEvent, true);
+      document.addEventListener("dragstart", blockEvent, true);
+      document.addEventListener("selectstart", blockEvent, true);
+
+      try {
+        window.print = function () {};
+      } catch (e) {}
+
+      window.addEventListener(
+        "beforeprint",
+        () => {
+          document.documentElement.style.display = "none";
+        },
+        true
+      );
+
+      window.addEventListener(
+        "afterprint",
+        () => {
+          document.documentElement.style.display = "";
+        },
+        true
+      );
+
+      window.addEventListener(
+        "keydown",
+        (e) => {
+          const key = (e.key || "").toLowerCase();
+          const ctrlOrMeta = e.ctrlKey || e.metaKey;
+
+          if (e.key === "F12" || e.key === "PrintScreen") {
+            e.preventDefault();
+            return false;
+          }
+
+          if (ctrlOrMeta && ["c", "x", "u", "s", "a", "p"].includes(key)) {
+            e.preventDefault();
+            return false;
+          }
+
+          if (ctrlOrMeta && e.shiftKey && ["i", "j", "c"].includes(key)) {
+            e.preventDefault();
+            return false;
+          }
+        },
+        true
+      );
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderQuestions();
+      disableCopyAndPrint();
+    });
+  </script>
+</body>
+</html>
